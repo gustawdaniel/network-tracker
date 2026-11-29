@@ -30,7 +30,7 @@ flowchart TD
     subgraph telemetry [ClickHouse Telemetry Store]
         CH["ClickHouse (:8123 HTTP API)"]
         TWeb["signoz_logs.web_history"]
-        TDNS["signoz_logs.dns_history"]
+        TDNS["brain_events.dns_history"]
         TSearch["signoz_logs.google_searches"]
         CH --> TWeb
         CH --> TDNS
@@ -67,7 +67,7 @@ flowchart TD
 - **Ścieżka:** `src/pihole_sync.py`
 - **Host instalacji:** Serwer Pi-hole
 - **Baza:** `/etc/pihole/pihole-FTL.db`
-- **Tabela ClickHouse:** `signoz_logs.dns_history`
+- **Tabela ClickHouse:** `brain_events.dns_history`
 - **Gwarancje wydajnościowe:**
   - Przetwarzanie paczek po 10,000 wierszy z pauzą 50ms (`time.sleep(0.05)`).
   - Zużycie CPU na Raspberry Pi poniżej 20% (w tle, bez wpływu na czasy odpowiedzi DNS).
@@ -115,7 +115,7 @@ Wszystkie dane są zapisywane w silniku `ReplacingMergeTree` z automatyczną ded
    - `visit_id`: UInt64
    - `host`: LowCardinality(String)
 
-2. **`signoz_logs.dns_history`**:
+2. **`brain_events.dns_history`**:
    - `timestamp`: DateTime64(3, 'Europe/Warsaw')
    - `query_id`: UInt64
    - `client_ip`: LowCardinality(String)

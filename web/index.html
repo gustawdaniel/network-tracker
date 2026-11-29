@@ -302,6 +302,9 @@
     .dot-zen { background-color: var(--accent-purple); }
     .dot-chrome { background-color: var(--accent-amber); }
     .dot-chromium { background-color: var(--accent-cyan); }
+    .dot-brave { background-color: #f97316; }
+    .dot-firefox { background-color: #ea580c; }
+    .dot-safari { background-color: #0284c7; }
 
     .btn-reset {
       background: transparent;
@@ -926,6 +929,15 @@
             </button>
             <button class="chip-btn" data-source="chromium">
               <span class="dot dot-chromium"></span>Chromium
+            </button>
+            <button class="chip-btn" data-source="brave">
+              <span class="dot dot-brave"></span>Brave
+            </button>
+            <button class="chip-btn" data-source="firefox">
+              <span class="dot dot-firefox"></span>Firefox
+            </button>
+            <button class="chip-btn" data-source="safari">
+              <span class="dot dot-safari"></span>Safari
             </button>
           </div>
 
@@ -1682,6 +1694,24 @@
         <path d="M15 20.6 A 9 9 0 0 1 4.2 16.5 L 8.1 9.7 Z" fill="#1E88E5"/>
         <circle cx="12" cy="12" r="4.2" fill="#FFFFFF"/>
         <circle cx="12" cy="12" r="3.3" fill="#0D47A1"/>
+      </svg>`,
+      brave: `<svg class="browser-icon" viewBox="0 0 24 24" width="20" height="20" title="Brave Browser">
+        <circle cx="12" cy="12" r="10.5" fill="#1e1b18" stroke="#f97316" stroke-width="1.2"/>
+        <path d="M7 8 L12 5 L17 8 L16 14 L12 19 L8 14 Z" fill="#f97316"/>
+        <path d="M10 10 L12 8.5 L14 10 L13.5 13.5 L12 15.5 L10.5 13.5 Z" fill="#ffedd5"/>
+      </svg>`,
+      firefox: `<svg class="browser-icon" viewBox="0 0 24 24" width="20" height="20" title="Firefox">
+        <circle cx="12" cy="12" r="10.5" fill="#1c1917" stroke="#ea580c" stroke-width="1.2"/>
+        <circle cx="12" cy="12" r="8" fill="#f97316"/>
+        <path d="M12 4 A 8 8 0 0 1 18 16 A 6 6 0 0 0 12 8 A 4 4 0 0 0 8 12 A 4 4 0 0 1 12 4 Z" fill="#fde047"/>
+        <circle cx="12.5" cy="12.5" r="4.5" fill="#3b82f6"/>
+      </svg>`,
+      safari: `<svg class="browser-icon" viewBox="0 0 24 24" width="20" height="20" title="Safari">
+        <circle cx="12" cy="12" r="10.5" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-dasharray="2 2"/>
+        <polygon points="12,4 14,12 12,12" fill="#ef4444"/>
+        <polygon points="12,20 10,12 12,12" fill="#f8fafc"/>
+        <circle cx="12" cy="12" r="1.5" fill="#ffffff"/>
       </svg>`
     };
 
@@ -1716,12 +1746,25 @@
       // Browser SVG Icon
       let srcKey = 'zen';
       let browserName = 'Zen Browser';
-      if (row.source === 'chrome' || row.source === 'google-chrome') {
+      const s = String(row.source || '').toLowerCase();
+      if (s === 'chrome' || s === 'google-chrome') {
         srcKey = 'chrome';
         browserName = 'Google Chrome';
-      } else if (row.source === 'chromium') {
+      } else if (s === 'chromium') {
         srcKey = 'chromium';
         browserName = 'Chromium';
+      } else if (s === 'brave') {
+        srcKey = 'brave';
+        browserName = 'Brave Browser';
+      } else if (s === 'firefox') {
+        srcKey = 'firefox';
+        browserName = 'Firefox';
+      } else if (s === 'safari') {
+        srcKey = 'safari';
+        browserName = 'Safari';
+      } else if (s === 'zen') {
+        srcKey = 'zen';
+        browserName = 'Zen Browser';
       }
       const browserSvg = BROWSER_SVGS[srcKey] || BROWSER_SVGS.zen;
 

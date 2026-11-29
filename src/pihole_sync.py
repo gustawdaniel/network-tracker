@@ -29,6 +29,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("pihole-sync")
 
+# Target table (database.table). Overridable for hosts that still use the legacy SigNoz schema.
+DNS_TABLE = os.environ.get("CLICKHOUSE_DNS_TABLE", "brain_events.dns_history")
+
 QUERY_TYPES = {
     1: "A",
     2: "AAAA",
@@ -101,7 +104,7 @@ def save_cursor(cursor_path: Path, last_query_id: int) -> None:
 def send_batch_to_clickhouse(clickhouse_url: str, records: List[Dict[str, Any]]) -> None:
     if not records:
         return
-    url = f"{clickhouse_url.rstrip('/')}/?query=INSERT+INTO+signoz_logs.dns_history+FORMAT+JSONEachRow"
+    url = f"{clickhouse_url.rstrip('/')}/?query=INSERT+INTO+{DNS_TABLE}+FORMAT+JSONEachRow"
     data_lines = [json.dumps(r, ensure_ascii=False) for r in records]
     payload = ("\n".join(data_lines) + "\n").encode("utf-8")
 
