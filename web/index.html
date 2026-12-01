@@ -1388,6 +1388,30 @@
         activePills.appendChild(pill);
       }
 
+      if (state.source && state.source !== 'all') {
+        const pill = document.createElement('span');
+        pill.className = 'filter-pill';
+        const browserNames = {
+          zen: 'Zen',
+          chrome: 'Chrome',
+          chromium: 'Chromium',
+          brave: 'Brave',
+          firefox: 'Firefox',
+          safari: 'Safari'
+        };
+        const label = browserNames[state.source] || state.source;
+        pill.innerHTML = `Przeglądarka: <strong>${escapeHtml(label)}</strong> <span class="remove-pill" title="Usuń filtr">✕</span>`;
+        pill.querySelector('.remove-pill').addEventListener('click', () => {
+          state.source = 'all';
+          document.querySelectorAll('.chip-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.source === 'all');
+          });
+          state.offset = 0;
+          executeQuery(true);
+        });
+        activePills.appendChild(pill);
+      }
+
       if (state.domain) {
         const pill = document.createElement('span');
         pill.className = 'filter-pill';

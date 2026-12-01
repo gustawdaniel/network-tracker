@@ -49,9 +49,12 @@ flowchart TD
 ### 1. Synchronizator Historii Przeglądarek (`browser_sync.py`)
 - **Ścieżka:** `src/browser_sync.py`
 - **Źródła:**
-  - Zen Browser: `~/.zen/*/places.sqlite` (odczyt przez SQLite URI `?immutable=1`)
-  - Google Chrome: `~/.config/google-chrome/*/History`
+  - Safari (macOS): `~/Library/Safari/History.db` (snapshot do `~/.local/state/brain/safari_history_snap.db`, wymaga Full Disk Access)
+  - Brave Browser: `~/.config/BraveSoftware/Brave-Browser/*/History` / macOS `~/Library/Application Support/BraveSoftware/Brave-Browser/*/History`
+  - Google Chrome: `~/.config/google-chrome/*/History` / macOS `~/Library/Application Support/Google/Chrome/*/History`
   - Chromium: `~/.config/chromium/*/History`
+  - Firefox: `~/.mozilla/firefox/*/places.sqlite` / macOS `~/Library/Application Support/Firefox/Profiles/*/places.sqlite`
+  - Zen Browser: `~/.zen/*/places.sqlite` / macOS `~/Library/Application Support/zen/Profiles/*/places.sqlite` (odczyt przez SQLite URI `?immutable=1`)
 - **Gwarancje:**
   - Kursor pamiętający ostatni odwiedzony `visit_id` / `visit_time`.
   - Batching 1,500 rekordów z pauzą 100ms.

@@ -1,12 +1,12 @@
 {
   "target": "network-tracker",
   "repo": "gustawdaniel/network-tracker",
-  "monorepo_sha": "ec6ed2868ae21807a02cbfa4caf8e3050d6ae2cd",
-  "monorepo_tag": "v2026.11.15",
-  "monorepo_ref": "v2026.11.15",
-  "timestamp": "2026-11-29T09:10:38.105530+00:00",
+  "monorepo_sha": "796d1e8facfb7be255800296c30fc4b704f3b5d6",
+  "monorepo_tag": "v2026.12.1",
+  "monorepo_ref": "v2026.12.1",
+  "timestamp": "2026-12-01T12:20:02.555118+00:00",
   "files_count": 19,
-  "total_size_bytes": 152394,
+  "total_size_bytes": 154120,
   "files": [
     {
       "path": "CONTRIBUTING.md",
@@ -30,8 +30,8 @@
     },
     {
       "path": "README.md",
-      "size": 4908,
-      "sha256": "f2615fcfc53817c3b8407cff79e7f4ee66e30356450ed1c2cea2c6e96f6a005c"
+      "size": 5446,
+      "sha256": "cb0b8982aec758da237f3a63cbf747d98280b7c3b167e8fdc8c959216dd2ed45"
     },
     {
       "path": "SECURITY.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "web/index.html",
-      "size": 56119,
-      "sha256": "37b846688e5bfe0f633a9e2ace0eb8050bf3ac6777239924da3959ff259b420b"
+      "size": 57050,
+      "sha256": "62424c44131aea89e2aa351c4f932aaa84332f5fc0411a8be0856fe50f1a82a3"
     },
     {
       "path": "service/brain-browser-sync.service",
@@ -80,8 +80,8 @@
     },
     {
       "path": "src/browser_sync.py",
-      "size": 25009,
-      "sha256": "b669d76bde0429f261df472b95a66e239a44bf735f9f737b3ef21b297e4f67f7"
+      "size": 25266,
+      "sha256": "9b9baa219f2db4cd81d9760a14a3a5708a7f12764e53e0d565a2541895fbea14"
     },
     {
       "path": "src/pihole_sync.py",

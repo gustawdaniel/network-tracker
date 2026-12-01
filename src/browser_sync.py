@@ -35,22 +35,28 @@ logging.basicConfig(
 )
 logger = logging.getLogger("browser-sync")
 
-# Auto-load ~/.config/brain/browser-sync.env if present
+# Auto-load config files if present
 def _load_env_file():
-    env_file = Path.home() / ".config" / "brain" / "browser-sync.env"
-    if env_file.exists():
-        try:
-            with open(env_file, "r", encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if line and not line.startswith("#") and "=" in line:
-                        k, v = line.split("=", 1)
-                        k = k.strip()
-                        v = v.strip().strip("'\"")
-                        if k not in os.environ:
-                            os.environ[k] = v
-        except Exception:
-            pass
+    candidates = [
+        Path.home() / ".config" / "hyperself" / "browser-sync.env",
+        Path.home() / ".config" / "hyperself" / "env",
+        Path.home() / ".config" / "brain" / "browser-sync.env",
+        Path.home() / ".config" / "brain" / "env",
+    ]
+    for env_file in candidates:
+        if env_file.exists():
+            try:
+                with open(env_file, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith("#") and "=" in line:
+                            k, v = line.split("=", 1)
+                            k = k.strip()
+                            v = v.strip().strip("'\"")
+                            if k not in os.environ:
+                                os.environ[k] = v
+            except Exception:
+                pass
 
 _load_env_file()
 
